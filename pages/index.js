@@ -3,136 +3,124 @@ import { api, money, dt } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { useT } from '../lib/i18n';
 import { Card, Badge, Spinner, useLoad } from '../components/ui';
+import { TiltCard, Reveal } from '../components/ui3d';
 
-// Core USPs as defined in the official project PDF specification
-const USPs = [
-  {
-    icon: '🛡️',
-    tag: 'KILLER USP',
-    title: 'Condition-Locked & Protected Repair',
-    desc: 'Jootein pickup se delivery tak documented. 8-angle photo intake + hub grading locked for zero disputes.',
-    badgeClass: 'badge-gold'
-  },
-  {
-    icon: '🔍',
-    tag: 'USP 1',
-    title: 'Instant AI Repairability Verdict',
-    desc: 'Photo upload se OpenRouter AI damage detect karta hai; instant verdict: DIY safe, worth it, ya borderline.',
-    badgeClass: 'badge'
-  },
-  {
-    icon: '💎',
-    tag: 'USP 3',
-    title: 'Declared-Value Damage Cover',
-    desc: 'Transit aur repair custody ke dauran loss/damage par aapke declared value tak full compensation guarantee.',
-    badgeClass: 'badge'
-  },
-  {
-    icon: '⏱️',
-    tag: 'USP 4',
-    title: 'Committed Date + SLA Auto-Credit',
-    desc: 'Agar humari taraf se 1 din bhi late hua, to bina maange har din wallet mein automatic compensation credit.',
-    badgeClass: 'badge'
-  },
-  {
-    icon: '🔒',
-    tag: 'USP 5',
-    title: 'Fixed Price Cap & Pay After Approval',
-    desc: 'Transparent rate card, capped budget. Quote approve hone ke baad hi payment; extra charges par advance approval.',
-    badgeClass: 'badge'
-  },
-  {
-    icon: '🏪',
-    tag: 'USP 6',
-    title: 'Drop-Point & Luxury Partner Network',
-    desc: 'Home doorstep pickup ya pass ke verified laundry/retail drop-point se seamless QR + 4-digit OTP handover.',
-    badgeClass: 'badge'
-  }
+const PILLARS = [
+  { icon: '🔍', titleKey: 'luxS1t', descKey: 'luxS1d' },
+  { icon: '🚪', titleKey: 'luxS2t', descKey: 'luxS2d' },
+  { icon: '🛡️', titleKey: 'luxS3t', descKey: 'luxS3d' },
+  { icon: '💎', titleKey: 'luxS4t', descKey: 'luxS4d' },
+  { icon: '⏱️', titleKey: 'luxS5t', descKey: 'luxS5d' },
+  { icon: '👞', titleKey: 'luxS6t', descKey: 'luxS6d' },
+];
+
+const STEPS = [
+  { num: '01', titleKey: 'luxStep1t', descKey: 'luxStep1d' },
+  { num: '02', titleKey: 'luxStep2t', descKey: 'luxStep2d' },
+  { num: '03', titleKey: 'luxStep3t', descKey: 'luxStep3d' },
+  { num: '04', titleKey: 'luxStep4t', descKey: 'luxStep4d' },
 ];
 
 function Landing() {
   const { t } = useT();
   return (
-    <>
-      {/* Luxury Hero Banner */}
-      <div className="hero">
-        <div style={{ display: 'inline-block', padding: '4px 14px', background: 'rgba(198, 161, 107, 0.25)', border: '1px solid #C6A16B', borderRadius: 999, color: '#C6A16B', fontSize: '0.78rem', letterSpacing: '0.25em', fontWeight: 700, marginBottom: 14 }}>
-          PAGH FOOTWEAR CARE & RESTORATION
-        </div>
-        <h1>Walk in Elegance. <br /><span style={{ fontStyle: 'italic', color: '#EAD5BF' }}>Protected in Every Step.</span></h1>
-        <p>
-          India's premier luxury shoe restoration platform. Jootein pickup se delivery tak fully documented,
-          guaranteed delivery date, aur declared-value protection cover ke saath.
-        </p>
-        <div className="row" style={{ marginTop: 24, gap: 14 }}>
-          <Link className="btn" href="/check">
-            🔍 Check Shoe Repairability (AI Verdict)
-          </Link>
-          <Link className="btn ghost" href="/login?tab=signup">
-            Create Free Account
-          </Link>
-          <Link className="btn ghost" href="/login">
-            {t('login')}
-          </Link>
-        </div>
-      </div>
+    <div className="scene">
+      {/* 3D Perspective Hero */}
+      <section className="hero-3d layer">
+        <div className="hero-watermark" aria-hidden="true">PAGH</div>
+        <div className="hero-grid">
+          <div>
+            <span className="eyebrow" style={{ color: 'var(--gold-light)', marginBottom: 14 }}>
+              {t('luxEyebrow')}
+            </span>
+            <h1>
+              {t('luxHeroTitle1')} <br />
+              <span className="gold-shimmer" style={{ fontStyle: 'italic' }}>{t('luxHeroTitle2')}</span>
+            </h1>
+            <p>{t('luxHeroSub')}</p>
+            <div className="row" style={{ gap: 14 }}>
+              <Link className="btn" href="/check">{t('luxCheckCta')}</Link>
+              <Link className="btn ghost" href="/login?tab=signup">{t('luxSignupCta')}</Link>
+              <Link className="btn ghost" href="/login">{t('login')}</Link>
+            </div>
+          </div>
 
-      {/* Core USPs Grid */}
-      <div style={{ margin: '36px 0 20px' }}>
-        <h2 style={{ textAlign: 'center', marginBottom: 8 }}>Six Pillars of Protected Footwear Care</h2>
-        <p className="mute" style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto 30px' }}>
-          Har feature aapke luxury footwear ki safety, fair pricing aur transparent service ke liye banaya gaya hai.
-        </p>
-
-        <div className="grid g3">
-          {USPs.map((u) => (
-            <Card key={u.tag}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                <span style={{ fontSize: '2rem' }}>{u.icon}</span>
-                <span className="badge" style={{ background: u.tag.includes('KILLER') ? '#321D14' : 'rgba(198, 161, 107, 0.2)', color: u.tag.includes('KILLER') ? '#FFF9F0' : '#321D14' }}>
-                  {u.tag}
-                </span>
+          <div className="hero-stage">
+            <TiltCard intensity={10} className="glass-dark hero-shoe-card">
+              <img
+                src="/images/pagh-logo.png"
+                alt="PAGH"
+                style={{ height: 54, margin: '0 auto 14px', background: '#FFF9F0', padding: '6px 14px', borderRadius: 10 }}
+              />
+              <div className="serif-font" style={{ fontSize: '1.35rem', color: 'var(--gold-light)', marginBottom: 12 }}>
+                STEP <span className="gold-shimmer">BEYOND</span>
               </div>
-              <h3 style={{ fontSize: '1.15rem' }}>{u.title}</h3>
-              <p className="mute" style={{ fontSize: '0.9rem', lineHeight: 1.5 }}>{u.desc}</p>
-            </Card>
+              <div className="hero-chips">
+                <span className="hero-chip">{t('luxS2t')}</span>
+                <span className="hero-chip">{t('luxS4t')}</span>
+                <span className="hero-chip">{t('luxS5t')}</span>
+              </div>
+            </TiltCard>
+          </div>
+        </div>
+        <div className="scroll-cue" aria-hidden="true"><span /></div>
+      </section>
+
+      {/* Trust Coins */}
+      <Reveal>
+        <div className="coin-row">
+          {STEPS.map((s) => (
+            <div key={s.num} className="coin-badge">
+              <div className="serif-font" style={{ fontSize: '1.5rem', color: 'var(--gold-deep)', fontWeight: 700 }}>{s.num}</div>
+              <div style={{ fontWeight: 600, fontSize: '0.95rem', marginTop: 4 }}>{t(s.titleKey)}</div>
+            </div>
           ))}
         </div>
-      </div>
+      </Reveal>
 
-      {/* 4-Step Protected Process */}
-      <Card title="How PAGH Protected Restoration Works">
-        <div className="grid g4" style={{ marginTop: 14 }}>
-          <div style={{ padding: 12 }}>
-            <div className="big" style={{ color: 'var(--accent-gold)' }}>01</div>
-            <b>AI Verdict & Quote</b>
-            <p className="small mute">Photo upload karke material/damage aur estimated repair feasibility dekhein.</p>
-          </div>
-          <div style={{ padding: 12 }}>
-            <div className="big" style={{ color: 'var(--accent-gold)' }}>02</div>
-            <b>Condition-Locked Pickup</b>
-            <p className="small mute">Doorstep ya drop-point par QR + OTP scan se custody log create hota hai.</p>
-          </div>
-          <div style={{ padding: 12 }}>
-            <div className="big" style={{ color: 'var(--accent-gold)' }}>03</div>
-            <b>Hub Inspection & Grade</b>
-            <p className="small mute">Hub par 8-angle inspection report banti hai. Aapke approve karne par hi repair shuru.</p>
-          </div>
-          <div style={{ padding: 12 }}>
-            <div className="big" style={{ color: 'var(--accent-gold)' }}>04</div>
-            <b>Guaranteed Delivery</b>
-            <p className="small mute">Committed date par safely return. Late hone par automatic wallet credit.</p>
+      {/* Six Pillars of Care (3D TiltCards) */}
+      <Reveal delay={80}>
+        <div style={{ margin: '18px 0 36px' }}>
+          <h2 style={{ textAlign: 'center' }}>{t('luxPillarsTitle')}</h2>
+          <p className="mute" style={{ textAlign: 'center', margin: '0 auto 28px' }}>
+            {t('luxPillarsSub')}
+          </p>
+          <div className="grid g3">
+            {PILLARS.map((p, idx) => (
+              <Reveal key={p.titleKey} delay={idx * 70}>
+                <TiltCard intensity={7} className="card" style={{ height: '100%', margin: 0 }}>
+                  <div style={{ fontSize: '2rem', marginBottom: 10 }}>{p.icon}</div>
+                  <h3>{t(p.titleKey)}</h3>
+                  <p className="mute small" style={{ marginBottom: 0 }}>{t(p.descKey)}</p>
+                </TiltCard>
+              </Reveal>
+            ))}
           </div>
         </div>
-      </Card>
-    </>
+      </Reveal>
+
+      {/* 4-Step Process */}
+      <Reveal delay={120}>
+        <Card title={t('luxHowTitle')}>
+          <div className="grid g4" style={{ marginTop: 12 }}>
+            {STEPS.map((s) => (
+              <div key={s.num} style={{ padding: 10 }}>
+                <div className="big" style={{ color: 'var(--gold-deep)' }}>{s.num}</div>
+                <b>{t(s.titleKey)}</b>
+                <p className="small mute" style={{ marginBottom: 0 }}>{t(s.descKey)}</p>
+              </div>
+            ))}
+          </div>
+        </Card>
+      </Reveal>
+    </div>
   );
 }
 
 const ACTIVE = [
   'BOOKED', 'PICKED_UP', 'AT_HUB', 'CONDITION_CONFIRMED', 'QUOTE_SENT',
   'QUOTE_APPROVED', 'IN_REPAIR', 'QC', 'READY', 'OUT_FOR_DELIVERY',
-  'QUOTE_REJECTED', 'NOT_REPAIRABLE', 'RETURN_READY'
+  'QUOTE_REJECTED', 'NOT_REPAIRABLE', 'RETURN_READY',
 ];
 
 function Dashboard({ user }) {
@@ -143,61 +131,61 @@ function Dashboard({ user }) {
   const needs = (x) => ({
     QUOTE_SENT: t('needQuote'),
     CONDITION_CONFIRMED: t('needCond'),
-    QUOTE_APPROVED: x.paid ? null : t('needPay')
+    QUOTE_APPROVED: x.paid ? null : t('needPay'),
   }[x.status]);
 
   return (
-    <>
+    <div className="scene">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 10 }}>
-        <h1>Welcome, {user.name.split(' ')[0]} 👞</h1>
-        <span className="mute small">PAGH Protected Customer Dashboard</span>
+        <h1>{t('welcome', { name: user.name.split(' ')[0] })}</h1>
+        <span className="mute small">{t('luxDashSub')}</span>
       </div>
 
       <div className="grid g3" style={{ margin: '14px 0 24px' }}>
-        <Card>
+        <TiltCard intensity={6} className="card" style={{ margin: 0 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <div>
-              <div className="mute small">AI Repair Check (U1)</div>
-              <h3>Start Verdict</h3>
+              <div className="mute small">{t('luxS1t')}</div>
+              <h3>{t('startCheck')}</h3>
             </div>
             <span style={{ fontSize: '1.8rem' }}>📸</span>
           </div>
-          <p className="small mute">Upload damage photos to get AI feasibility, time & price cap.</p>
-          <Link className="btn sm" href="/check">Start Free Check</Link>
-        </Card>
+          <p className="small mute">{t('luxS1d')}</p>
+          <Link className="btn sm" href="/check">{t('startCheck')}</Link>
+        </TiltCard>
 
-        <Card>
+        <TiltCard intensity={6} className="card" style={{ margin: 0 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <div>
-              <div className="mute small">Wallet & SLA Credits (U4)</div>
+              <div className="mute small">{t('navWallet')}</div>
               <div className="big">{w.d ? money(w.d.balance) : '…'}</div>
             </div>
             <span style={{ fontSize: '1.8rem' }}>💰</span>
           </div>
-          <p className="small mute">Auto-credits for any turnaround delays applied here.</p>
-          <Link href="/wallet" className="small">View Wallet Ledger →</Link>
-        </Card>
+          <p className="small mute">{t('luxWalletDesc')}</p>
+          <Link href="/wallet" className="small">{t('viewAll')} →</Link>
+        </TiltCard>
 
-        <Card>
+        <TiltCard intensity={6} className="card" style={{ margin: 0 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <div>
-              <div className="mute small">Active Protected Orders</div>
+              <div className="mute small">{t('activeOrders')}</div>
               <div className="big">{o.d ? active.length : '…'}</div>
             </div>
             <span style={{ fontSize: '1.8rem' }}>📦</span>
           </div>
-          <p className="small mute">Tracking, custody chain, & condition reports.</p>
-          <Link href="/orders" className="small">Track All Orders →</Link>
-        </Card>
+          <p className="small mute">{t('luxOrdersDesc')}</p>
+          <Link href="/orders" className="small">{t('viewAll')} →</Link>
+        </TiltCard>
       </div>
 
-      <Card title="Active Restorations & Tracking">
+      <Card title={t('luxActiveTitle')}>
         {o.busy ? (
           <Spinner />
         ) : !active.length ? (
           <div style={{ padding: '24px 0', textAlign: 'center' }}>
-            <p className="mute">{t('noActive')}</p>
-            <Link href="/check" className="btn sm" style={{ marginTop: 8 }}>{t('startCheck')}</Link>
+            <p className="mute" style={{ margin: '0 auto 12px' }}>{t('noActive')}</p>
+            <Link href="/check" className="btn sm">{t('startCheck')}</Link>
           </div>
         ) : (
           active.slice(0, 5).map((x) => (
@@ -216,20 +204,26 @@ function Dashboard({ user }) {
       </Card>
 
       <div className="grid g3" style={{ marginTop: 20 }}>
-        <Link href="/shop" className="card" style={{ textDecoration: 'none', color: 'inherit' }}>
-          <b>🛍️ Care Products & Accessories</b>
-          <div className="mute small">Shoe trees, waterproofing sprays, premium horsehair brushes.</div>
+        <Link href="/shop" style={{ textDecoration: 'none', color: 'inherit' }}>
+          <TiltCard intensity={5} className="card" style={{ margin: 0, height: '100%' }}>
+            <b>🛍️ {t('navShop')}</b>
+            <div className="mute small">{t('luxShopDesc')}</div>
+          </TiltCard>
         </Link>
-        <Link href="/wardrobe" className="card" style={{ textDecoration: 'none', color: 'inherit' }}>
-          <b>👟 Digital Shoe Wardrobe</b>
-          <div className="mute small">Save your luxury footwear collection & track maintenance history.</div>
+        <Link href="/wardrobe" style={{ textDecoration: 'none', color: 'inherit' }}>
+          <TiltCard intensity={5} className="card" style={{ margin: 0, height: '100%' }}>
+            <b>👞 {t('navWardrobe')}</b>
+            <div className="mute small">{t('luxWardrobeDesc')}</div>
+          </TiltCard>
         </Link>
-        <Link href="/claims" className="card" style={{ textDecoration: 'none', color: 'inherit' }}>
-          <b>🛡️ Declared Value Claims</b>
-          <div className="mute small">File and track protection coverage settlements.</div>
+        <Link href="/claims" style={{ textDecoration: 'none', color: 'inherit' }}>
+          <TiltCard intensity={5} className="card" style={{ margin: 0, height: '100%' }}>
+            <b>🛡️ {t('navClaims')}</b>
+            <div className="mute small">{t('luxClaimsDesc')}</div>
+          </TiltCard>
         </Link>
       </div>
-    </>
+    </div>
   );
 }
 
