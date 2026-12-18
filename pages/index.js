@@ -9,6 +9,9 @@ import { TiltCard, Reveal } from '../components/ui3d';
 import { CanvasErrorBoundary } from '../components/three/CanvasErrorBoundary';
 import { ProgressRail } from '../components/ui/ProgressRail';
 import { useScrollProgress } from '../hooks/useScrollProgress';
+import { PortalRings } from '../components/cinematic/PortalRings';
+import { Shards } from '../components/cinematic/Shards';
+import { ScrambleText } from '../components/cinematic/ScrambleText';
 
 const AtelierCanvas = dynamic(() => import('../components/three/AtelierCanvas'), { ssr: false });
 
@@ -56,11 +59,13 @@ function Landing({ tier = 'low' }) {
       <ProgressRail activeRoom={activeRoom} />
       {/* 3D Perspective Hero */}
       <section className="hero-3d layer">
+        <PortalRings />
+        <Shards tier={tier} />
         <div className="hero-watermark" aria-hidden="true">PAGH</div>
         <div className="hero-grid">
           <div>
-            <span className="eyebrow" style={{ color: 'var(--gold-light)', marginBottom: 14 }}>
-              {t('luxEyebrow')}
+            <span className="eyebrow mono-hud" style={{ color: 'var(--gold-light)', marginBottom: 14 }}>
+              <ScrambleText text={t('hudEstd')} />
             </span>
             <h1>
               {t('luxHeroTitle1')} <br />
@@ -110,6 +115,9 @@ function Landing({ tier = 'low' }) {
       {/* Six Pillars of Care (3D TiltCards) */}
       <Reveal delay={80}>
         <div style={{ margin: '18px 0 36px' }}>
+          <div style={{ textAlign: 'center' }}>
+            <span className="chapter-tag mono-hud"><ScrambleText text={t('ch01')} /></span>
+          </div>
           <h2 style={{ textAlign: 'center' }}>{t('luxPillarsTitle')}</h2>
           <p className="mute" style={{ textAlign: 'center', margin: '0 auto 28px' }}>
             {t('luxPillarsSub')}
@@ -130,6 +138,9 @@ function Landing({ tier = 'low' }) {
 
       {/* 4-Step Process */}
       <Reveal delay={120}>
+        <div style={{ marginBottom: 10 }}>
+          <span className="chapter-tag mono-hud"><ScrambleText text={t('ch02')} /></span>
+        </div>
         <Card title={t('luxHowTitle')}>
           <div className="grid g4" style={{ marginTop: 12 }}>
             {STEPS.map((s) => (

@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -6,17 +7,19 @@ import '../styles.css';
 import { I18nProvider, useT, LANGS } from '../lib/i18n';
 import { AuthProvider, useAuth, homeFor, Gate } from '../lib/auth';
 import { ToastProvider } from '../components/ui';
-import { IntroVeil } from '../components/ui3d';
 import { CustomCursor } from '../components/ui/CustomCursor';
 import { SoundToggle } from '../components/ui/SoundToggle';
 import { SimpleViewToggle } from '../components/ui/SimpleViewToggle';
 import { useQualityTier } from '../hooks/useQualityTier';
 import { api, getConfig } from '../lib/api';
 
+const IntroWarp = dynamic(() => import('../components/cinematic/IntroWarp'), { ssr: false });
+
 function Shell({ Component, pageProps }) {
   const { t, lang, setLang } = useT(), { user, logout } = useAuth(), r = useRouter();
   const { tier, simpleView, toggleSimpleView } = useQualityTier();
   const [unread, setUnread] = useState(0), [menu, setMenu] = useState(false), [cfg, setCfg] = useState({});
+  const [replayKey, setReplayKey] = useState(0);
   useEffect(() => { getConfig().then(setCfg); }, []);
   useEffect(() => {
     if (typeof document !== 'undefined') document.documentElement.lang = lang;
@@ -40,7 +43,7 @@ function Shell({ Component, pageProps }) {
         <link rel="icon" type="image/png" href="/images/pagh-logo.png" />
         <meta name="description" content="PAGH: Luxury footwear care, protected restoration, doorstep pickup, and digital shoe wardrobe." />
       </Head>
-      <IntroVeil />
+      <IntroWarp tier={tier} replayKey={replayKey} />
       <CustomCursor />
       <a className="skip" href="#main">Skip to content</a>
       <header className="top">
@@ -107,6 +110,11 @@ function Shell({ Component, pageProps }) {
         </Gate>
       </main>
       <footer className="foot">
+        <div className="marquee-wrap" aria-hidden="true">
+          <div className="marquee-track mono-hud">
+            STEP BEYOND ✦ STEP BEYOND ✦ STEP BEYOND ✦ STEP BEYOND ✦ STEP BEYOND ✦ STEP BEYOND ✦ STEP BEYOND ✦ STEP BEYOND ✦
+          </div>
+        </div>
         <div className="wrap">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -114,6 +122,13 @@ function Shell({ Component, pageProps }) {
               <span>© {new Date().getFullYear()} <strong>PAGH</strong> — STEP <span className="gold-shimmer">BEYOND</span></span>
             </div>
             <div className="links">
+              <button
+                type="button"
+                className="btn ghost sm"
+                onClick={() => setReplayKey((k) => k + 1)}
+              >
+                {t('replayIntro')}
+              </button>
               <Link href="/page/terms">Terms</Link>
               <Link href="/page/privacy">Privacy</Link>
               <Link href="/page/refund-policy">Refund</Link>
