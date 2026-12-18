@@ -1,9 +1,16 @@
+import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { api, money, dt } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { useT } from '../lib/i18n';
 import { Card, Badge, Spinner, useLoad } from '../components/ui';
 import { TiltCard, Reveal } from '../components/ui3d';
+import { CanvasErrorBoundary } from '../components/three/CanvasErrorBoundary';
+import { ProgressRail } from '../components/ui/ProgressRail';
+import { useScrollProgress } from '../hooks/useScrollProgress';
+
+const AtelierCanvas = dynamic(() => import('../components/three/AtelierCanvas'), { ssr: false });
 
 const PILLARS = [
   { icon: '🔍', titleKey: 'luxS1t', descKey: 'luxS1d' },
@@ -21,10 +28,32 @@ const STEPS = [
   { num: '04', titleKey: 'luxStep4t', descKey: 'luxStep4d' },
 ];
 
-function Landing() {
+const INSPECTION_SPOTS = [
+  { id: 'toe', labelKey: 'hsToe' },
+  { id: 'heel', labelKey: 'hsHeel' },
+  { id: 'sole', labelKey: 'hsSole' },
+  { id: 'stitch', labelKey: 'hsStitch' },
+];
+
+function Landing({ tier = 'low' }) {
   const { t } = useT();
+  const { progressRef, pointerRef, activeRoom } = useScrollProgress();
+  const [activeHotspot, setActiveHotspot] = useState(null);
+
   return (
-    <div className="scene">
+    <div className="scene" style={{ position: 'relative', zIndex: 1 }}>
+      {tier !== 'low' && (
+        <CanvasErrorBoundary>
+          <AtelierCanvas
+            tier={tier}
+            progressRef={progressRef}
+            pointerRef={pointerRef}
+            onSelectHotspot={setActiveHotspot}
+            activeHotspot={activeHotspot}
+          />
+        </CanvasErrorBoundary>
+      )}
+      <ProgressRail activeRoom={activeRoom} />
       {/* 3D Perspective Hero */}
       <section className="hero-3d layer">
         <div className="hero-watermark" aria-hidden="true">PAGH</div>
@@ -111,6 +140,32 @@ function Landing() {
               </div>
             ))}
           </div>
+        </Card>
+      </Reveal>
+
+      {/* Keyboard-Accessible Inspection Points */}
+      <Reveal delay={160}>
+        <Card title={t('inspectTitle')}>
+          <div className="row" style={{ gap: 10 }}>
+            {INSPECTION_SPOTS.map((sp) => (
+              <button
+                key={sp.id}
+                type="button"
+                className={`btn sm ${activeHotspot?.id === sp.id ? '' : 'ghost'}`}
+                onClick={() => setActiveHotspot(activeHotspot?.id === sp.id ? null : sp)}
+              >
+                {t(sp.labelKey).split('—')[0].trim()}
+              </button>
+            ))}
+          </div>
+          {activeHotspot && (
+            <div className="alert info" style={{ marginTop: 14, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+              <span>{t(activeHotspot.labelKey)}</span>
+              <button type="button" className="btn ghost sm" onClick={() => setActiveHotspot(null)}>
+                {t('inspectClose')}
+              </button>
+            </div>
+          )}
         </Card>
       </Reveal>
     </div>
@@ -227,7 +282,7 @@ function Dashboard({ user }) {
   );
 }
 
-export default function Home() {
+export default function Home({ tier }) {
   const { user } = useAuth();
-  return user ? <Dashboard user={user} /> : <Landing />;
+  return user ? <Dashboard user={user} /> : <Landing tier={tier} />;
 }

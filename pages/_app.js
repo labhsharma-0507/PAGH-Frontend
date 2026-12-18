@@ -7,10 +7,15 @@ import { I18nProvider, useT, LANGS } from '../lib/i18n';
 import { AuthProvider, useAuth, homeFor, Gate } from '../lib/auth';
 import { ToastProvider } from '../components/ui';
 import { IntroVeil } from '../components/ui3d';
+import { CustomCursor } from '../components/ui/CustomCursor';
+import { SoundToggle } from '../components/ui/SoundToggle';
+import { SimpleViewToggle } from '../components/ui/SimpleViewToggle';
+import { useQualityTier } from '../hooks/useQualityTier';
 import { api, getConfig } from '../lib/api';
 
 function Shell({ Component, pageProps }) {
   const { t, lang, setLang } = useT(), { user, logout } = useAuth(), r = useRouter();
+  const { tier, simpleView, toggleSimpleView } = useQualityTier();
   const [unread, setUnread] = useState(0), [menu, setMenu] = useState(false), [cfg, setCfg] = useState({});
   useEffect(() => { getConfig().then(setCfg); }, []);
   useEffect(() => {
@@ -36,6 +41,7 @@ function Shell({ Component, pageProps }) {
         <meta name="description" content="PAGH: Luxury footwear care, protected restoration, doorstep pickup, and digital shoe wardrobe." />
       </Head>
       <IntroVeil />
+      <CustomCursor />
       <a className="skip" href="#main">Skip to content</a>
       <header className="top">
         <div className="wrap bar">
@@ -65,6 +71,8 @@ function Shell({ Component, pageProps }) {
             <select value={lang} onChange={(e) => changeLang(e.target.value)} aria-label="Language">
               {LANGS.map(([k, n]) => <option key={k} value={k}>{n}</option>)}
             </select>
+            <SoundToggle />
+            <SimpleViewToggle simpleView={simpleView} onToggle={toggleSimpleView} />
             {user ? (
               <>
                 <Link href="/notifications" className="bell" aria-label={t('notifications')}>
@@ -95,7 +103,7 @@ function Shell({ Component, pageProps }) {
       )}
       <main id="main" className="wrap clip-section">
         <Gate>
-          <Component {...pageProps} />
+          <Component {...pageProps} tier={tier} simpleView={simpleView} />
         </Gate>
       </main>
       <footer className="foot">
