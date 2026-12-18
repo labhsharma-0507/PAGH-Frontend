@@ -1,19 +1,15 @@
 import { useState } from 'react';
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { api, money, dt } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { useT } from '../lib/i18n';
 import { Card, Badge, Spinner, useLoad } from '../components/ui';
 import { TiltCard, Reveal } from '../components/ui3d';
-import { CanvasErrorBoundary } from '../components/three/CanvasErrorBoundary';
 import { ProgressRail } from '../components/ui/ProgressRail';
 import { useScrollProgress } from '../hooks/useScrollProgress';
 import { PortalRings } from '../components/cinematic/PortalRings';
 import { Shards } from '../components/cinematic/Shards';
 import { ScrambleText } from '../components/cinematic/ScrambleText';
-
-const AtelierCanvas = dynamic(() => import('../components/three/AtelierCanvas'), { ssr: false });
 
 const PILLARS = [
   { icon: '🔍', titleKey: 'luxS1t', descKey: 'luxS1d' },
@@ -40,22 +36,11 @@ const INSPECTION_SPOTS = [
 
 function Landing({ tier = 'low' }) {
   const { t } = useT();
-  const { progressRef, pointerRef, activeRoom } = useScrollProgress();
+  const { activeRoom } = useScrollProgress();
   const [activeHotspot, setActiveHotspot] = useState(null);
 
   return (
     <div className="scene" style={{ position: 'relative', zIndex: 1 }}>
-      {tier !== 'low' && (
-        <CanvasErrorBoundary>
-          <AtelierCanvas
-            tier={tier}
-            progressRef={progressRef}
-            pointerRef={pointerRef}
-            onSelectHotspot={setActiveHotspot}
-            activeHotspot={activeHotspot}
-          />
-        </CanvasErrorBoundary>
-      )}
       <ProgressRail activeRoom={activeRoom} />
       {/* 3D Perspective Hero */}
       <section className="hero-3d layer">
@@ -80,14 +65,24 @@ function Landing({ tier = 'low' }) {
           </div>
 
           <div className="hero-stage">
-            <TiltCard intensity={10} className="glass-dark hero-shoe-card">
-              <img
-                src="/images/pagh-logo.png"
-                alt="PAGH"
-                style={{ height: 54, margin: '0 auto 14px', background: '#FFF9F0', padding: '6px 14px', borderRadius: 10 }}
-              />
-              <div className="serif-font" style={{ fontSize: '1.35rem', color: 'var(--gold-light)', marginBottom: 12 }}>
-                STEP <span className="gold-shimmer">BEYOND</span>
+            <TiltCard intensity={10} className="glass-dark hero-shoe-card" style={{ padding: 14, overflow: 'hidden' }}>
+              <div style={{ position: 'relative', borderRadius: 16, overflow: 'hidden', marginBottom: 14, aspectRatio: '4 / 3', background: '#180D08' }}>
+                <img
+                  src="https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=900&q=85"
+                  alt="PAGH Handcrafted Luxury Footwear"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                />
+                <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 45%, rgba(33,18,13,0.85) 100%)' }} />
+                <div style={{ position: 'absolute', bottom: 12, left: 14, right: 14, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span className="mono-hud" style={{ color: 'var(--gold-light)', fontSize: '0.7rem' }}>
+                    STEP <span className="gold-shimmer">BEYOND</span>
+                  </span>
+                  <img
+                    src="/images/pagh-logo.png"
+                    alt="PAGH"
+                    style={{ height: 26, background: '#FFF9F0', padding: '2px 8px', borderRadius: 6 }}
+                  />
+                </div>
               </div>
               <div className="hero-chips">
                 <span className="hero-chip">{t('luxS2t')}</span>
