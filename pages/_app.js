@@ -17,7 +17,7 @@ const IntroWarp = dynamic(() => import('../components/cinematic/IntroWarp'), { s
 
 function Shell({ Component, pageProps }) {
   const { t, lang, setLang } = useT(), { user, logout } = useAuth(), r = useRouter();
-  const { tier, simpleView, toggleSimpleView } = useQualityTier();
+  const { tier, tierReady, simpleView, toggleSimpleView } = useQualityTier();
   const [unread, setUnread] = useState(0), [menu, setMenu] = useState(false), [cfg, setCfg] = useState({});
   const [replayKey, setReplayKey] = useState(0);
   useEffect(() => { getConfig().then(setCfg); }, []);
@@ -43,7 +43,7 @@ function Shell({ Component, pageProps }) {
         <link rel="icon" type="image/png" href="/images/pagh-logo.png" />
         <meta name="description" content="PAGH: Luxury footwear care, protected restoration, doorstep pickup, and digital shoe wardrobe." />
       </Head>
-      <IntroWarp tier={tier} replayKey={replayKey} />
+      <IntroWarp tier={tier} tierReady={tierReady} replayKey={replayKey} />
       <CustomCursor />
       <a className="skip" href="#main">Skip to content</a>
       <header className="top">

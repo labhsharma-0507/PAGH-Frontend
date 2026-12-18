@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
  * Respects prefers-reduced-motion, saveData, Simple View toggle, and WebGL support.
  */
 export function useQualityTier() {
-  const [tier, setTier] = useState('low'); // SSR-safe default; upgrades on client mount
+  const [tier, setTier] = useState(null); // null until client resolves
   const [simpleView, setSimpleView] = useState(false);
 
   useEffect(() => {
@@ -28,7 +28,6 @@ export function useQualityTier() {
         return;
       }
 
-      // WebGL check
       let hasWebGL = false;
       try {
         const c = document.createElement('canvas');
@@ -37,7 +36,7 @@ export function useQualityTier() {
         hasWebGL = false;
       }
       if (!hasWebGL) {
-        setTier('low');
+        setTier('medium'); // 2D canvas warp still works smoothly without WebGL
         return;
       }
 
@@ -50,7 +49,7 @@ export function useQualityTier() {
       } else if (cores >= 2 && mem >= 2) {
         setTier('medium');
       } else {
-        setTier('low');
+        setTier('medium');
       }
     };
 
@@ -68,5 +67,5 @@ export function useQualityTier() {
     } catch {}
   };
 
-  return { tier, simpleView, toggleSimpleView };
+  return { tier: tier || 'low', tierReady: tier !== null, simpleView, toggleSimpleView };
 }
