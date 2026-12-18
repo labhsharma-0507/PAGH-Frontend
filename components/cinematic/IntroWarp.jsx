@@ -25,16 +25,6 @@ export default function IntroWarp({ tier = 'medium', tierReady = true, replayKey
       return;
     }
 
-    if (replayKey === 0) {
-      try {
-        if (sessionStorage.getItem('pagh_warp_seen')) {
-          onDone?.();
-          return;
-        }
-        sessionStorage.setItem('pagh_warp_seen', '1');
-      } catch {}
-    }
-
     setFlash(false);
     setFadeOut(false);
     setPhaseLabel('warpBoot');
