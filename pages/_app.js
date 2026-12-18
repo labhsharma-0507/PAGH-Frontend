@@ -43,7 +43,7 @@ function Shell({ Component, pageProps }) {
         <link rel="icon" type="image/png" href="/images/pagh-logo.png" />
         <meta name="description" content="PAGH: Luxury footwear care, protected restoration, doorstep pickup, and digital shoe wardrobe." />
       </Head>
-      <IntroWarp tier={tier} tierReady={tierReady} replayKey={replayKey} />
+      <IntroWarp tier={tier} tierReady={tierReady} simpleView={simpleView} replayKey={replayKey} />
       <CustomCursor />
       <a className="skip" href="#main">Skip to content</a>
       <header className="top">

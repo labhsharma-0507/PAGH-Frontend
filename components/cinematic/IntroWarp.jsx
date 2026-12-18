@@ -7,7 +7,7 @@ import { useT } from '../../lib/i18n';
  * - Instant SKIP [ESC] button, ESC key, or tap/click.
  * - Auto-skipped for prefers-reduced-motion, saveData, or Simple View ('low').
  */
-export default function IntroWarp({ tier = 'medium', tierReady = true, replayKey = 0, onDone }) {
+export default function IntroWarp({ tier = 'medium', tierReady = true, simpleView = false, replayKey = 0, onDone }) {
   const { t } = useT();
   const canvasRef = useRef(null);
   const [active, setActive] = useState(false);
@@ -15,12 +15,10 @@ export default function IntroWarp({ tier = 'medium', tierReady = true, replayKey
   const [fadeOut, setFadeOut] = useState(false);
   const [phaseLabel, setPhaseLabel] = useState('warpBoot');
 
-  // Step 1: Decide whether to show the intro once tierReady is true
+  // Step 1: Show intro to every user unless they explicitly enabled Simple View
   useEffect(() => {
     if (typeof window === 'undefined' || !tierReady) return;
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const saveData = navigator.connection?.saveData;
-    if (reduced || saveData || tier === 'low') {
+    if (simpleView && replayKey === 0) {
       onDone?.();
       return;
     }
@@ -29,7 +27,7 @@ export default function IntroWarp({ tier = 'medium', tierReady = true, replayKey
     setFadeOut(false);
     setPhaseLabel('warpBoot');
     setActive(true);
-  }, [tierReady, tier, replayKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [tierReady, simpleView, replayKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Step 2: Run the 5.8s time-travel canvas animation once `active` is true and canvas is mounted
   useEffect(() => {
