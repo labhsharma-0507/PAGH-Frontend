@@ -38,10 +38,10 @@ function Shell({ Component, pageProps }) {
   return (
     <>
       <Head>
-        <title>PAGH — Step Beyond | Luxury Footwear Care & Restoration</title>
+        <title>AAROH — Step Beyond | Luxury Footwear Care & Restoration</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" type="image/png" href="/images/pagh-logo.png" />
-        <meta name="description" content="PAGH: Luxury footwear care, protected restoration, doorstep pickup, and digital shoe wardrobe." />
+        <link rel="icon" type="image/png" href="/images/aaroh-logo.png" />
+        <meta name="description" content="AAROH: Luxury footwear care, protected restoration, doorstep pickup, and digital shoe wardrobe." />
       </Head>
       <IntroWarp tier={tier} tierReady={tierReady} simpleView={simpleView} replayKey={replayKey} />
       <CustomCursor />
@@ -50,10 +50,10 @@ function Shell({ Component, pageProps }) {
         <div className="wrap bar">
           <Link href="/" className="logo">
             <div className="logo-badge-container">
-              <img src="/images/pagh-logo.png" alt="PAGH" className="logo-img" />
+              <img src="/images/aaroh-logo.png" alt="AAROH" className="logo-img" />
             </div>
             <div className="logo-text-group">
-              <span className="brand-name">PAGH</span>
+              <span className="brand-name">AAROH</span>
               <span className="brand-tagline">STEP <span className="gold-shimmer">BEYOND</span></span>
             </div>
           </Link>
@@ -118,8 +118,8 @@ function Shell({ Component, pageProps }) {
         <div className="wrap">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <img src="/images/pagh-logo.png" alt="PAGH" style={{ height: 26, background: '#FFF9F0', borderRadius: 4, padding: '2px 6px' }} />
-              <span>© {new Date().getFullYear()} <strong>PAGH</strong> — STEP <span className="gold-shimmer">BEYOND</span></span>
+              <img src="/images/aaroh-logo.png" alt="AAROH" style={{ height: 26, background: '#FFF9F0', borderRadius: 4, padding: '2px 6px' }} />
+              <span>© {new Date().getFullYear()} <strong>AAROH</strong> — STEP <span className="gold-shimmer">BEYOND</span></span>
             </div>
             <div className="links">
               <button

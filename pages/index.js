@@ -46,7 +46,7 @@ function Landing({ tier = 'low' }) {
       <section className="hero-3d layer">
         <PortalRings />
         <Shards tier={tier} />
-        <div className="hero-watermark" aria-hidden="true">PAGH</div>
+        <div className="hero-watermark" aria-hidden="true">AAROH</div>
         <div className="hero-grid">
           <div>
             <span className="eyebrow mono-hud" style={{ color: 'var(--gold-light)', marginBottom: 14 }}>
@@ -69,7 +69,7 @@ function Landing({ tier = 'low' }) {
               <div style={{ position: 'relative', borderRadius: 16, overflow: 'hidden', marginBottom: 14, aspectRatio: '4 / 3', background: '#180D08' }}>
                 <img
                   src="https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=900&q=85"
-                  alt="PAGH Handcrafted Luxury Footwear"
+                  alt="AAROH Handcrafted Luxury Footwear"
                   style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                 />
                 <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 45%, rgba(33,18,13,0.85) 100%)' }} />
@@ -78,8 +78,8 @@ function Landing({ tier = 'low' }) {
                     STEP <span className="gold-shimmer">BEYOND</span>
                   </span>
                   <img
-                    src="/images/pagh-logo.png"
-                    alt="PAGH"
+                    src="/images/aaroh-logo.png"
+                    alt="AAROH"
                     style={{ height: 26, background: '#FFF9F0', padding: '2px 8px', borderRadius: 6 }}
                   />
                 </div>

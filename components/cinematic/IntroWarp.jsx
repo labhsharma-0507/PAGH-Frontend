@@ -216,7 +216,7 @@ export default function IntroWarp({ tier = 'medium', tierReady = true, simpleVie
     <div
       className={`intro-warp ${fadeOut ? 'fade-out' : ''}`}
       role="dialog"
-      aria-label="PAGH Atelier Intro"
+      aria-label="AAROH Atelier Intro"
     >
       <canvas ref={canvasRef} className="intro-warp-canvas" aria-hidden="true" />
       <div className="intro-warp-boot">

@@ -190,7 +190,7 @@ export function IntroVeil() {
       <div className="veil-door left" />
       <div className="veil-door right" />
       <div className="veil-center">
-        <div className="veil-monogram">PAGH</div>
+        <div className="veil-monogram">AAROH</div>
         <div className="veil-sub">STEP BEYOND</div>
       </div>
     </div>

@@ -14,7 +14,7 @@ export class CanvasErrorBoundary extends React.Component {
   }
 
   componentDidCatch(err) {
-    console.warn('[PAGH 3D] Falling back to CSS 3D view:', err?.message || err);
+    console.warn('[AAROH 3D] Falling back to CSS 3D view:', err?.message || err);
   }
 
   render() {
