@@ -44,7 +44,7 @@ export default function Login() {
   });
   const sendOtp = run(async () => { bad(!PHONE.test(cleanPhone(f.phone)), 'invalidPhone'); const d = await api('/auth/otp/login-send', { method: 'POST', body: { phone: cleanPhone(f.phone) } }); setInfo(t('otpSent') + (d.devCode ? ` (dev code: ${d.devCode})` : '')); setMode('otp2'); setWait(30); });
   const otpLogin = run(async () => { bad(f.code.length !== 6, 'codeInvalid'); done(await api('/auth/otp/login', { method: 'POST', body: { phone: cleanPhone(f.phone), code: f.code } })); });
-  const forgot = run(async () => { bad(!EMAIL.test(f.email), 'invalidEmail'); const d = await api('/auth/forgot', { method: 'POST', body: { email: f.email.trim() } }); setInfo(t('resetSent') + (d.devCode ? ` (dev code: ${d.devCode})` : '')); setMode('reset'); });
+  const forgot = run(async () => { bad(!EMAIL.test(f.email), 'invalidEmail'); const d = await api('/auth/forgot', { method: 'POST', body: { email: f.email.trim() } }); setInfo(t('resetSent') + (d.devLink ? ` (${d.devLink})` : '')); });
   const reset = run(async () => { bad(f.code.length !== 6, 'codeInvalid'); bad(!!pwErr(f.password), 'pwHint'); await api('/auth/reset', { method: 'POST', body: { email: f.email.trim(), code: f.code, password: f.password } }); setInfo(t('resetDone')); setF({ ...f, password: '', code: '' }); setMode('login'); });
   const pwField = (label, k, auto, hint) => (
     <Field label={label} hint={hint}><div className="row" style={{ flexWrap: 'nowrap' }}><input type={show ? 'text' : 'password'} value={f[k]} onChange={set(k)} autoComplete={auto} /><button type="button" className="btn ghost sm" onClick={() => setShow(!show)} aria-label="show password">{show ? '🙈' : '👁'}</button></div></Field>
