@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /partner
+Disallow: /agent
+Disallow: /droppoint
+Disallow: /brand
+Sitemap: /sitemap.xml

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { api, setSession } from '../lib/api';
+import { trackSignUp } from '../lib/track';
 import { homeFor, safeNext } from '../lib/routes';
 import { useT } from '../lib/i18n';
 import { Card, Field, Err, Tabs } from '../components/ui';
@@ -39,7 +40,7 @@ export default function Login() {
   const signup = run(async () => {
     bad(f.name.trim().length < 2, 'nameShort'); bad(!EMAIL.test(f.email), 'invalidEmail'); bad(!PHONE.test(cleanPhone(f.phone)), 'invalidPhone');
     bad(!!pwErr(f.password), 'pwHint'); bad(f.password !== f.confirm, 'pwMismatch');
-    try { done(await api('/auth/signup', { method: 'POST', body: { name: f.name.trim(), email: f.email.trim(), phone: cleanPhone(f.phone), password: f.password, lang } })); }
+    try { const res = await api('/auth/signup', { method: 'POST', body: { name: f.name.trim(), email: f.email.trim(), phone: cleanPhone(f.phone), password: f.password, lang } }); trackSignUp('email'); done(res); }
     catch (x) { if (x.status === 409) { setMode('login'); throw new Error(t('accountExists')); } throw x; }
   });
   const sendOtp = run(async () => { bad(!PHONE.test(cleanPhone(f.phone)), 'invalidPhone'); const d = await api('/auth/otp/login-send', { method: 'POST', body: { phone: cleanPhone(f.phone) } }); setInfo(t('otpSent') + (d.devCode ? ` (dev code: ${d.devCode})` : '')); setMode('otp2'); setWait(30); });

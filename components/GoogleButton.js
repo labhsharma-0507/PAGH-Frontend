@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { api, getConfig, setSession } from '../lib/api';
 import { loadScript } from '../lib/img';
 import { useT } from '../lib/i18n';
+import { trackSignUp } from '../lib/track';
 // Google Sign-In (ID token flow). GOOGLE_CLIENT_ID backend .env mein set ho to button dikhta hai.
 // Google Cloud Console > Credentials > OAuth client (Web) > "Authorised JavaScript origins" mein is site ka URL daalna zaroori hai.
 export default function GoogleButton({ onDone, onError }) {
@@ -15,7 +16,7 @@ export default function GoogleButton({ onDone, onError }) {
       window.google.accounts.id.initialize({
         client_id: id, ux_mode: 'popup', auto_select: false, cancel_on_tap_outside: true,
         callback: async (resp) => {
-          try { const d = await api('/auth/google', { method: 'POST', body: { idToken: resp.credential, lang } }); setSession(d); onDone(d); }
+          try { const d = await api('/auth/google', { method: 'POST', body: { idToken: resp.credential, lang } }); trackSignUp('google'); setSession(d); onDone(d); }
           catch (e) { onError?.(e); }
         },
       });

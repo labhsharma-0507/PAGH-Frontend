@@ -10,8 +10,10 @@ import { ToastProvider } from '../components/ui';
 import { CustomCursor } from '../components/ui/CustomCursor';
 import { SoundToggle } from '../components/ui/SoundToggle';
 import { SimpleViewToggle } from '../components/ui/SimpleViewToggle';
+import { FeedbackWidget } from '../components/FeedbackWidget';
 import { useQualityTier } from '../hooks/useQualityTier';
 import { api, getConfig } from '../lib/api';
+import { initGA, trackPageView, trackError } from '../lib/track';
 
 const IntroWarp = dynamic(() => import('../components/cinematic/IntroWarp'), { ssr: false });
 
@@ -20,7 +22,24 @@ function Shell({ Component, pageProps }) {
   const { tier, tierReady, simpleView, toggleSimpleView } = useQualityTier();
   const [unread, setUnread] = useState(0), [menu, setMenu] = useState(false), [cfg, setCfg] = useState({});
   const [replayKey, setReplayKey] = useState(0);
-  useEffect(() => { getConfig().then(setCfg); }, []);
+  useEffect(() => {
+    getConfig().then((c) => {
+      setCfg(c);
+      if (c?.gaMeasurementId) initGA(c.gaMeasurementId);
+    });
+    trackPageView(r.asPath);
+    const onRoute = (url) => trackPageView(url);
+    const onErr = (ev) => trackError(ev?.message || 'Script error', { source: ev?.filename, line: ev?.lineno });
+    const onRej = (ev) => trackError(ev?.reason?.message || String(ev?.reason || 'Unhandled rejection'));
+    r.events?.on('routeChangeComplete', onRoute);
+    window.addEventListener('error', onErr);
+    window.addEventListener('unhandledrejection', onRej);
+    return () => {
+      r.events?.off('routeChangeComplete', onRoute);
+      window.removeEventListener('error', onErr);
+      window.removeEventListener('unhandledrejection', onRej);
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (typeof document !== 'undefined') document.documentElement.lang = lang;
   }, [lang]);
@@ -40,11 +59,13 @@ function Shell({ Component, pageProps }) {
       <Head>
         <title>AAROH — Step Beyond | Luxury Footwear Care & Restoration</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {cfg.gscVerification && <meta name="google-site-verification" content={cfg.gscVerification} />}
         <link rel="icon" type="image/png" href="/images/aaroh-logo.png" />
         <meta name="description" content="AAROH: Luxury footwear care, protected restoration, doorstep pickup, and digital shoe wardrobe." />
       </Head>
       <IntroWarp tier={tier} tierReady={tierReady} simpleView={simpleView} replayKey={replayKey} />
       <CustomCursor />
+      <FeedbackWidget />
       <a className="skip" href="#main">Skip to content</a>
       <header className="top">
         <div className="wrap bar">
